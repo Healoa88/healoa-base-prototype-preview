@@ -722,8 +722,10 @@ body::before {
 .first-hint { color: rgba(255,255,255,.8); font-size: 17px; margin-top: 10px; }
 body.practicing #vFirst { /* keep site foot hidden via existing body.practicing */ }
 @media (min-width: 760px) {
-  #vFirst { min-height: 844px; margin: -16px -18px -24px; }
-  .first-stage, .first-panel { min-height: 844px; }
+  /* Desktop phone frame grows with the window (min-height: calc(100vh - 56px)).
+     A fixed 844px first-session stage left a blank cream band under the video on tall windows. */
+  #vFirst { min-height: max(844px, calc(100vh - 56px)); margin: -16px -18px -24px; }
+  .first-stage, .first-panel { min-height: max(844px, calc(100vh - 56px)); }
 }
 
 
