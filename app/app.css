@@ -366,6 +366,8 @@ body.practicing .site-foot { display: none; }
 /* Share: 9:16 story preview + real actions */
 .share-preview { display: flex; justify-content: center; }
 .share-preview .share-img { width: 62%; max-width: 280px; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 16px; box-shadow: 0 8px 24px rgba(40,30,10,.18); }
+/* Until the 9:16 story image is generated, the <img> has no src and browsers paint a broken-image icon. Keep the frame, hide that icon. */
+.share-preview .share-img:not([src]) { visibility: hidden; background: rgba(80, 64, 40, .06); }
 .share-howto { margin: 4px 0 10px; }
 .share-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 10px; }
 .share-grid .btn { min-height: 52px; font-size: 17px; }
