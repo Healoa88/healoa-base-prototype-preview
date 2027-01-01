@@ -139,7 +139,7 @@ try {
     const s = await shot(p);
     const title = await p.textContent("#homeTitle"), sub = await p.textContent("#vHome .subline"), [c1, c2] = await p.evaluate(() => ["bp", "sleep"].map((id) => window.HEALOA_DATA.CONDITIONS.find((c) => c.id === id).label));
     check("switching to the fixture locale: ?lang=en in URL, <html lang=en>, remembered, translated keys used, missing keys fall back to zh (strings + content)",
-      p.url().includes("lang=en") && s.lang === "en" && s.stored === "en" && title === "FIXTURE headline" && s.title.startsWith("FIXTURE v2026") && sub === "按你最近的身体和心情，配出这个节气最适合你去放松的 3 个地方——给想顺着季节照顾自己的人。" && c1 === "FIXTURE-bp" && c2 === "睡不踏实",
+      p.url().includes("lang=en") && s.lang === "en" && s.stored === "en" && title === "FIXTURE headline" && s.title.startsWith("FIXTURE v20") && sub === "按你最近的身体和心情，配出这个节气最适合你去放松的 3 个地方——给想顺着季节照顾自己的人。" && c1 === "FIXTURE-bp" && c2 === "睡不踏实",
       { url: p.url(), lang: s.lang, stored: s.stored, title, sub, c1, c2 });
     await p.goto(base + D);
     check("remembered choice applies without ?lang", (await p.evaluate(() => window.__healoa.lang)) === "en" && (await p.textContent("#homeTitle")) === "FIXTURE headline");

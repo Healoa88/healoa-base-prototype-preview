@@ -31,7 +31,7 @@ check("app.js: VIEWS + ACTIONS wire privacy / wellness",
   /"privacy"/.test(app) && /"wellness"/.test(app) && /openPrivacy:\s*function/.test(app) && /openWellness:\s*function/.test(app));
 check("no healoa.com anywhere in privacy / wellness markup or strings",
   !SITE_RE.test(html) && !SITE_RE.test(read("app/i18n/zh.js")) && !SITE_RE.test(read("app/i18n/en.js")));
-check("VERSION is v2026-10-05-g", VERSION === "v2026-10-05-g" && html.includes('content="v2026-10-05-g"') && html.includes(">v2026-10-05-g<"));
+check("VERSION is v2027-01-01-a", VERSION === "v2027-01-01-a" && html.includes('content="v2027-01-01-a"') && html.includes(">v2027-01-01-a<"));
 
 /* ---------- static: week features still locked ---------- */
 check("first session: muted place clip with preload=none (lazy until Start)",

@@ -22,7 +22,7 @@ const SEASONS = ["autumn", "winter"];
 
 function norm(v) {
   return JSON.parse(JSON.stringify(v)
-    .replace(/v2026-\d{2}-\d{2}-[a-z]+/g, "<VERSION>")
+    .replace(/v20\d{2}-\d{2}-\d{2}-[a-z]+/g, "<VERSION>")
     .replace(/\?s=[a-z0-9]{6}/g, "?s=<ID>")
     .replace(/127\.0\.0\.1:\d+/g, "<HOST>"));
 }
