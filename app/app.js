@@ -850,6 +850,7 @@
   function ease(x) { return 0.5 - Math.cos(Math.PI * x) / 2; }
   function tick() {
     if (!T.running) return;
+    if (T.paused) return; /* the 250ms interval kept rewriting 「已暂停」 / Paused with the live breath cue */
     var p = practice(), e = elapsedMs() / 1000, dur = durationOf(p), remain = dur - e;
     $("practiceClock").textContent = mmss(remain);
     if (p.kind === "breath") {
@@ -1014,7 +1015,12 @@
      * generic safety line (same for every condition), and a 留一句 that names a body state stays off (rule R05). */
     var show = !!state.cardShowCond, G = D.CARE_GENERIC[season];
     var lineOk = show || lineTravels(state.line);
-    var climateReason = (topForPlace && topForPlace.climateReasons && topForPlace.climateReasons[0]) || (top && top.climateReasons && top.climateReasons[0]) || "";
+    var climateReason = (topForPlace && topForPlace.climateReasons && topForPlace.climateReasons[0]) || "";
+    /* A place opened outside the top 3 has no stored climate line. Use that place's own weather, never another place's. */
+    if (!climateReason && place) {
+      var ownClimate = R.reasons(place, cond || (m && m.primaryCond) || "quiet", season);
+      climateReason = (ownClimate && ownClimate[0]) || "";
+    }
     return {
       seasonLine: season === naturalSeason ? t("card.seasonToday", { season: S.label, term: term }) : t("card.seasonAhead", { season: S.label, months: S.months }),
       head: t("card.head", { who: state.cardShowCond ? condById(cond).label : t("card.whoAnon"), season: S.label }),
